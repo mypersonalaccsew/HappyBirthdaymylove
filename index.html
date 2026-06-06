@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>✨ Birthday Journey — For My Love ✨ | June 10</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fef7e8 0%, #ffe4f0 100%);
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Dancing Script', cursive;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 550px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      background: rgba(255, 250, 240, 0.85);
+      backdrop-filter: blur(3px);
+      border-radius: 56px;
+      box-shadow: 0 30px 45px rgba(0,0,0,0.15);
+      overflow: hidden;
+      min-height: 650px;
+      transition: all 0.2s;
+    }
+
+    .pages-container {
+      position: relative;
+      width: 100%;
+      min-height: 600px;
+    }
+
+    .page {
+      padding: 28px 20px 36px;
+      transition: transform 0.35s ease, opacity 0.3s ease;
+      background: rgba(255, 248, 240, 0.95);
+      border-radius: 48px;
+      margin: 8px;
+      display: none;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    .page.active-page {
+      display: block;
+      animation: pageSlideIn 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+
+    @keyframes pageSlideIn {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* navigation buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 0 12px 20px;
+    }
+    .nav-btn {
+      background: #ff8a7a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 60px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .nav-btn.prev {
+      background: #c29b7a;
+    }
+    .nav-btn.next {
+      background: #ff6b58;
+    }
+    .nav-btn:hover, .nav-btn:active {
+      transform: scale(0.96);
+      background: #ff5a44;
+    }
+    /* Hide previous button only on page 1 (handled by JS) */
+    .nav-btn.prev.hidden-prev {
+      display: none;
+    }
+
+    .page h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      background: linear-gradient(135deg, #e84393, #ff8c5a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .page h2 {
+      font-size: 1.6rem;
+      border-left: 6px solid #ff7b89;
+      padding-left: 16px;
+      margin: 20px 0 16px;
+    }
+
+    /* gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .gallery-card {
+      background: #fff3ea;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-label {
+      font-size: 0.7rem;
+      padding: 6px;
+      text-align: center;
+      background: #ffe0cf;
+      font-weight: 600;
+    }
+    .tall-mark { color: #b35f3a; font-weight: bold; }
+    .short-mark { color: #3f7e6b; }
+
+    /* lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .lightbox.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 32px;
+      border: 4px solid #fff0dd;
+    }
+    .close-lightbox {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: white;
+      border: none;
+      font-size: 2rem;
+      width: 50px;
+      border-radius: 60px;
+      cursor: pointer;
+    }
+    /* Magical Video Gallery Styles */
+.video-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px 0;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.video-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: floatGlow 3s ease-in-out infinite;
+}
+
+.video-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(255,77,109,0.3);
+    border-color: rgba(255,77,109,0.6);
+}
+
+@keyframes floatGlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.gif-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clickable-gif {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.gif-container:hover .clickable-gif {
+    transform: scale(1.05);
+}
+
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255,77,109,0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    opacity: 0;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+}
+
+.gif-container:hover .play-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-caption {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4d6d;
+    margin: 15px 0 8px;
+    font-family: 'Dancing Script', cursive;
+}
+
+.video-description {
+    font-size: 0.85rem;
+    color: #b34e38;
+    opacity: 0.8;
+}
+
+/* Video Modal */
+.video-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(20px);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    animation: modalFadeIn 0.4s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; backdrop-filter: blur(0px); }
+    to { opacity: 1; backdrop-filter: blur(20px); }
+}
+
+.video-modal-content {
+    position: relative;
+    max-width: 90%;
+    width: 600px;
+    text-align: center;
+}
+
+.video-modal-content video {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255,77,109,0.5);
+    border: 3px solid white;
+}
+
+.close-modal {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: rgba(255,77,109,0.6);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    background: #ff4d6d;
+    transform: scale(1.1);
+}
+
+.modal-caption {
+    color: white;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    background: rgba(0,0,0,0.6);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+/* Sparkle animation on load */
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+.video-card::before {
+    content: '✨';
+    position: absolute;
+    font-size: 1.5rem;
+    animation: sparkle 2s infinite;
+    opacity: 0;
+}
+
+.video-card:nth-child(1)::before {
+    left: -10px;
+    top: -10px;
+    animation-delay: 0s;
+}
+
+.video-card:nth-child(2)::before {
+    right: -10px;
+    bottom: -10px;
+    animation-delay: 1s;
+}
+
+    /* message area */
+    .message-area textarea {
+      width: 100%;
+      border-radius: 32px;
+      border: 2px solid #ffbfa6;
+      padding: 12px 16px;
+      font-family: inherit;
+      background: #fffaf5;
+    }
+    .send-msg {
+      background: #ff8a6f;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 40px;
+      color: white;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .sent-messages {
+      background: #fff1e6;
+      border-radius: 28px;
+      padding: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-top: 16px;
+    }
+    .msg-bubble {
+      background: white;
+      margin: 8px 0;
+      padding: 8px 14px;
+      border-radius: 24px;
+      border-left: 5px solid #ff7b89;
+    }
+
+    /* Memory Card Game Styles */
+#memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+.memory-card {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, #ff9a9e, #fecfef);
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped {
+    background: linear-gradient(145deg, #fff0e6, #ffe0cf);
+    transform: scale(0.98);
+}
+
+.memory-card.matched {
+    background: linear-gradient(145deg, #b5f2e1, #a8e6cf);
+    cursor: default;
+    opacity: 0.7;
+    transform: scale(0.95);
+    animation: matchPulse 0.5s ease;
+}
+
+@keyframes matchPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(0.95); }
+}
+
+.memory-card:active {
+    transform: scale(0.95);
+}
+
+.memory-card .card-front {
+    display: none;
+    font-size: 2.5rem;
+}
+
+.memory-card.flipped .card-front {
+    display: block;
+}
+
+.memory-card .card-back {
+    display: block;
+    font-size: 2rem;
+}
+
+.memory-card.flipped .card-back {
+    display: none;
+}
+
+/* Better mobile touch */
+@media (max-width: 480px) {
+    #memory-grid {
+        gap: 8px;
+    }
+    .memory-card {
+        font-size: 1.8rem;
+    }
+}
+
+    /* surprise */
+    .surprise-btn {
+      background: radial-gradient(circle at 20% 30%, #ffb347, #ff5f4a);
+      width: 100%;
+      padding: 16px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      margin: 16px 0;
+    }
+    .surprise-content {
+      background: #fde9db;
+      border-radius: 32px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .hidden-surprise {
+      display: none;
+    }
+    /* Cake Animation Styles */
+.cake-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.birthday-cake {
+  max-width: 150px;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+}
+
+.birthday-cake:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 15px 30px rgba(255,77,109,0.4));
+}
+
+.cake-sparkles {
+  position: absolute;
+  font-size: 2rem;
+  top: -20px;
+  right: -10px;
+  animation: sparkleRotate 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes sparkleRotate {
+  0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.7; }
+  50% { transform: rotate(180deg) scale(1.3); opacity: 1; }
+}
+
+/* Magic Button Click Animation */
+.surprise-btn {
+  background: radial-gradient(circle at 20% 30%, #ffb347, #ff5f4a);
+  width: 100%;
+  padding: 16px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 60px;
+  color: white;
+  cursor: pointer;
+  margin: 16px 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.surprise-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.surprise-btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.surprise-btn:active {
+  transform: scale(0.95);
+}
+
+/* Music playing indicator */
+.music-indicator {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+
+.music-indicator .music-note {
+  animation: musicWave 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes musicWave {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+    /* page dots */
+    .page-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 0 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #ffbf9f;
+      border-radius: 10px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .dot.active-dot {
+      background: #ff5e3a;
+      width: 26px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      padding-bottom: 16px;
+      opacity: 0.7;
+    }
+
+    /* animated GIF area / romantic emoji animation */
+    .gif-animation-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 10px;
+      flex-wrap: wrap;
+      animation: floatHearts 2s infinite ease-in-out;
+    }
+    .gif-animation-area span {
+      font-size: 2.5rem;
+      display: inline-block;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+    @keyframes floatHearts {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    .start-journey-btn {
+      background: linear-gradient(95deg, #ff7e5e, #ff4d6d);
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 80px;
+      color: white;
+      width: 100%;
+      margin: 18px 0 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(255, 77, 109, 0.4);
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .start-journey-btn:active {
+      transform: scale(0.96);
+    }
+    .romantic-caption {
+      font-size: 1rem;
+      background: #fff0e0;
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 60px;
+      color: #b34e38;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    @media (max-width: 480px) {
+      .page { padding: 20px 16px; }
+      .nav-btn { padding: 10px 12px; font-size: 0.9rem; }
+      .gif-animation-area span { font-size: 2rem; }
+    }
+    /* Hide next button only on page 1 */
+.nav-btn.next.hidden-next {
+  display: none;
+}
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="pages-container" id="pagesContainer">
+    <!-- PAGE 1: WELCOME / FIRST PAGE (Birthday intro) with Start button & animated GIF area -->
+    <div class="page active-page" id="page1">
+      <h1>💕 Happy Birthday, My Love 💕</h1>
+      <div style="text-align: center; margin: 15px 0;">
+        <span style="background: #ffe0cc; padding: 6px 20px; border-radius: 60px;">🎂 June 10 🎂</span>
+      </div>
+      <div style="background: #fff0e6; border-radius: 40px; padding: 20px; text-align: center; margin: 20px 0;">
+        <p style="font-size: 1.3rem; font-weight: bold;">💖 To the one who makes my heart dance 💖</p>
+        <p style="margin-top: 12px;">This journey is made with all my love for you. Every page is a little piece of us.<br> ✨ Tap below to begin our romantic adventure ✨</p>
+        <div style="margin-top: 18px;">❤️ 🌹 🎈</div>
+      </div>
+      
+      <!-- Animated GIF area (floating emoji hearts + sparkles) -->
+      <div class="gif-animation-area">
+        <!-- <span>💗</span>
+        <span>💖</span>
+        <span>✨</span>
+        <span>💕</span>
+        <span>🌸</span>
+        <span>💘</span>
+        <span>⭐</span> -->
+            <img src="love.gif" alt="Birthday Animation" class="birthday-gif">
+
+      </div>
+      
+      <!-- Beautiful Start Button with romantic caption -->
+      <button class="start-journey-btn" id="startJourneyBtn">➡️ Start Our Love Journey ⬅️</button>
+      <div style="text-align: center; margin-top: 12px;">
+         <!-- <img src="love1.gif" alt="Birthday Animation" class="birthday-gif"> -->
+
+        <span class="romantic-caption">✨ "Every love story is beautiful, but ours is my favorite." ✨</span>
+      </div>
+      <!-- <div style="font-family: 'Dancing Script'; font-size: 1.6rem; text-align: center; margin-top: 18px;">love, your baby</div> -->
+    </div>
+
+    <!-- PAGE 2: GALLERY (tall & short photos) -->
+    <div class="page" id="page2">
+      <h1>📸 Our Precious Gallery</h1>
+      <p style="margin-bottom: 12px; font-size: 0.85rem;"><center>✨ Tap any photo to see it bigger ✨</center>  </p>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+
+    <!-- PAGE 2.5: MAGICAL VIDEO GALLERY -->
+<div class="page" id="pageVideo">
+    <h1>🎬 Magical Moments ✨</h1>
+    <p style="text-align: center; margin-bottom: 20px; font-style: italic;">💫 Click on the GIFs to watch our special videos 💫</p>
+    
+    <div class="video-gallery">
+        <!-- Video Card 1 -->
+        <div class="video-card" data-video="v1.mp4">
+            <div class="gif-container">
+                <img src="love1.gif" alt="Click to play video 1" class="clickable-gif">
+                <div class="play-overlay">▶</div>
+            </div>
+            <div class="video-caption">💖 Our Beautiful Journey Together 💖</div>
+            <div class="video-description">✨ Every moment with you is pure magic ✨</div>
+        </div>
+        
+        <!-- Video Card 2 -->
+        <div class="video-card" data-video="v2.mp4">
+            <div class="gif-container">
+                <img src="love3.gif" alt="Click to play video 2" class="clickable-gif">
+                <div class="play-overlay">▶</div>
+            </div>
+            <div class="video-caption">🌹 You Make My Heart Smile 🌹</div>
+            <div class="video-description">💕 Watching this will make your heart melt! 💕</div>
+        </div>
+    </div>
+    
+    <!-- Hidden Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <span class="close-modal">&times;</span>
+            <video id="modalVideo" controls>
+                <source id="videoSource" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+</div>
+
+    <!-- PAGE 3: MESSAGE SECTION -->
+    <div class="page" id="page3">
+      <h1>💌 Love Notes for You</h1>
+      <div class="message-area">
+        <textarea id="loveMsgInput" rows="2" placeholder="Write something sweet... I love you because... 💕"></textarea>
+        <button class="send-msg" id="sendMsgBtn">Send Heartfelt Message ➤</button>
+        <div class="sent-messages" id="messagesContainer">
+          <div class="msg-bubble">🌹 Happy Birthday, my everything! You light up my world. 🌹</div>
+        </div>
+      </div>
+      <div style="margin-top: 24px; text-align: center; background: #ffefdf; border-radius: 28px; padding: 12px;">
+        💖 Each message stays here forever, just like my love for you 💖
+      </div>
+      
+    </div>
+
+    <!-- PAGE 4: GAME SECTION (romantic puzzle) -->
+    <!-- Memory Card Game Section - Replace your puzzle section -->
+<div class="page" id="page4">
+    <h1>🎮 Memory Card Game</h1>
+    <div class="game-zone">
+        <p>❤️‍🔥 Match the pairs to reveal our love! ❤️‍🔥</p>
+        
+        <!-- Game Stats -->
+        <div style="display: flex; justify-content: space-between; margin: 15px 0; padding: 10px; background: #fff0e6; border-radius: 30px;">
+            <div>⭐ Moves: <span id="moves">0</span></div>
+            <div>💖 Matches: <span id="matches">0</span>/6</div>
+            <div>⏱️ Time: <span id="timer">00:00</span></div>
+        </div>
+        
+        <!-- Game Grid -->
+        <div id="memory-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 500px; margin: 20px auto; padding: 10px;">
+            <!-- Cards will be generated here -->
+        </div>
+        
+        <button id="reset-game-btn" class="btn-primary" style="background: linear-gradient(45deg, #ff6b58, #ff8a6f); border: none; padding: 12px 28px; border-radius: 50px; color: white; font-weight: bold; font-size: 1rem; margin: 15px 0; cursor: pointer;">🔄 New Game</button>
+        <div id="game-win-message" class="win-message"></div>
+        <p style="font-size: 0.7rem; margin-top: 10px;">✨ Click on cards to find matching pairs! ✨</p>
+    </div>
+</div>
+
+  <!-- PAGE 5: SURPRISE FINALE -->
+<div class="page" id="page5">
+  <h1>🎁 A Special Surprise</h1>
+  
+  <!-- Birthday Cake GIF -->
+  <div class="cake-container">
+    <img src="cake.gif" alt="Birthday Cake" class="birthday-cake" id="birthdayCake">
+    <!-- <div class="cake-sparkles"><center>✨🎂✨</center></div> -->
+  </div>
+  
+  <button class="surprise-btn" id="surpriseBtn">✨ Click for Magic ✨</button>
+  
+  <div id="surpriseReveal" class="surprise-content hidden-surprise">
+    💕🌟💕🌟💕🌟💕🌟💕🌟<br>
+    💖 MY HEART EXPLODES FOR YOU! 💖<br>
+    On this June 10th, I wish you the happiest birthday ever!<br>
+    You are my dream come true, my best friend, my everything.<br>
+    🎂🎈 I LOVE YOU MORE THAN WORDS CAN SAY 🎈🎂<br>
+    🌹 Forever yours, always. 🌹<br>
+    <span style="font-size:2rem;">❤️‍🔥🥰❤️‍🔥</span>
+  </div>
+  
+  <div style="margin-top: 28px; background: #ffe5d9; border-radius: 42px; padding: 18px; text-align: center;">
+    💖 Every day with you is an adventure. Thank you for being born. 💖
+  </div>
+</div>
+
+<!-- Audio for Magic Button -->
+<audio id="magicMusic" loop>
+  <source src="hbd.mp3" type="audio/mpeg">
+</audio>
+
+  <!-- Navigation buttons (Previous visible on all pages EXCEPT page 1) -->
+  <div class="nav-buttons">
+  <button class="nav-btn prev" id="prevBtn">◀ Previous</button>
+  <button class="nav-btn next" id="nextBtn">Next ▶</button>
+</div>
+  <div class="page-dots" id="pageDots"></div>
+  <footer>made with all my love 🌸 | for your special june 10th</footer>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightboxModal" class="lightbox">
+  <img id="lightboxImg" alt="romantic memory">
+  <button class="close-lightbox" id="closeLightboxBtn">✖</button>
+</div>
+
+<script>
+  // ---------- PAGE NAVIGATION (5 pages) ----------
+  const pages = document.querySelectorAll('.page');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const startBtn = document.getElementById('startJourneyBtn');
+  const dotsContainer = document.getElementById('pageDots');
+  let currentPage = 0;
+  const totalPages = pages.length;
+
+  function updatePages() {
+    pages.forEach((page, idx) => {
+      if(idx === currentPage) {
+        page.classList.add('active-page');
+      } else {
+        page.classList.remove('active-page');
+      }
+    });
+    // update dots
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((dot, idx) => {
+      if(idx === currentPage) dot.classList.add('active-dot');
+      else dot.classList.remove('active-dot');
+    });
+    
+    // --- SHOW/HIDE PREVIOUS BUTTON (only first page hides it) ---
+    if (currentPage === 0) {
+      prevBtn.classList.add('hidden-prev');
+    } else {
+      prevBtn.classList.remove('hidden-prev');
+    }
+    
+    // --- SHOW/HIDE NEXT BUTTON (hides on FIRST page AND LAST page) ---
+    const nextButton = document.getElementById('nextBtn');
+    const lastPageIndex = pages.length - 1;  // Gets the last page index (page 5 if 6 pages)
+    
+    if (currentPage === 0 || currentPage === lastPageIndex) {
+      nextButton.style.display = 'none';
+    } else {
+      nextButton.style.display = 'block';
+    }
+}
+
+  function goToPage(index) {
+    if(index < 0) index = 0;
+    if(index >= totalPages) index = totalPages-1;
+    currentPage = index;
+    updatePages();
+  }
+
+  // Next button event
+  if(nextBtn) {
+    nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+  }
+  // Previous button event
+  if(prevBtn) {
+    prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+  }
+  
+  // Start journey button on first page: redirects to page 2 (gallery)
+  if(startBtn) {
+    startBtn.addEventListener('click', () => {
+      goToPage(1);  // go to gallery page
+    });
+  }
+  
+
+  // create page dots
+  for(let i=0; i<totalPages; i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if(i === 0) dot.classList.add('active-dot');
+    dot.addEventListener('click', () => goToPage(i));
+    dotsContainer.appendChild(dot);
+  }
+  updatePages();
+
+  // ---------- GALLERY: Tall & Short images with romantic memory art ----------
+  function generateRomanticImage(text, bg1, bg2, icon, width=400, height=400) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0,0,width,height);
+    grad.addColorStop(0, bg1);
+    grad.addColorStop(1, bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,width,height);
+    ctx.fillStyle = "#fff6e8";
+    ctx.font = `bold ${Math.floor(width/9)}px 'Dancing Script', cursive`;
+    ctx.fillText(icon, width/2.8, height/2.5);
+    ctx.font = `${Math.floor(width/14)}px 'Quicksand'`;
+    ctx.fillStyle = "#fff0cf";
+    ctx.fillText(text, width/6, height-50);
+    return canvas.toDataURL();
+  }
+
+  function generateTallImage(text, bg1, bg2, icon) {
+    return generateRomanticImage(text, bg1, bg2, icon, 400, 600);
+  }
+  function generateShortImage(text, bg1, bg2, icon) {
+    return generateRomanticImage(text, bg1, bg2, icon, 400, 300);
+  }
+
+  const tallImg1 = generateTallImage("My Tall Prince 💫", "#ffaaa5", "#ffd4b5", "👑");
+  const tallImg2 = generateTallImage("Reaching Stars 🌟", "#fcb69f", "#ff9a76", "⭐");
+  const shortImg1 = generateShortImage("Sweet Cuddle 💕", "#b5f2e1", "#ffdfbf", "🐻‍❄️");
+  const shortImg2 = generateShortImage("Little Joy 🍬", "#fddb92", "#f7c0b0", "🍭");
+  const normalMemories = [
+    { name: "First Kiss 💋", bg1:"#ff9a9e", bg2:"#fecfef", icon:"💋", w:400, h:400 },
+    { name: "Sunset date 🌅", bg1:"#fbc2eb", bg2:"#a6c1ee", icon:"🌅", w:400, h:400 },
+    { name: "Holding Hands 🤝", bg1:"#ffe29f", bg2:"#ffa99f", icon:"🤝", w:400, h:400 },
+    { name: "Laughing Together 😂", bg1:"#c9e4de", bg2:"#feced7", icon:"😂", w:400, h:400 },
+    { name: "Birthday Cake 🎂", bg1:"#f5b7b1", bg2:"#fad0c4", icon:"🎂", w:400, h:400 },
+  ];
+  const normalImages = normalMemories.map(m => generateRomanticImage(m.name, m.bg1, m.bg2, m.icon, m.w, m.h));
+
+  // Gallery items with TWO images - one for thumbnail, one for lightbox
+const galleryItems = [
+    { thumb: "first.jpg", full: "f1.jpg", caption: "🌹 The moment I knew you were my forever - my heart chose you before my mind could catch up 💖" },
+    { thumb: "s1.jpg", full: "s2.jpg", caption: "✨ Every love story is beautiful, but ours is my absolute favorite chapter 📖💕" },
+    { thumb: "t1.jpg", full: "t2.jpg", caption: "💕 You didn't just come into my life - you became my life, my reason to smile every day 🌸" },
+    { thumb: "f01.jpg", full: "f02.jpg", caption: "💖 Falling in love with you was easy. Staying in love with you is my greatest adventure 🎢❤️" },
+    { thumb: "5-1.jpg", full: "5-2.jpg", caption: "🌙 In a world full of temporary things, you are my permanent. My home, my peace, my everything 🏠💗" },
+    { thumb: "6-1.jpg", full: "6-2.jpg", caption: "⭐ You make my world brighter just by being in it. Thank you for being born, my love 🎂💫" },
+    { thumb: "7-1.jpg", full: "7-2.jpg", caption: "🌸 Every day with you feels like a beautiful dream I never want to wake up from. I love you! 💘" },
+    
+];
+
+ function buildGallery() {
+    const grid = document.getElementById('galleryGrid');
+    if(!grid) return;
+    grid.innerHTML = '';
+    galleryItems.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        
+        // CHANGE THIS LINE - use openLightboxWithCaption instead of openLightbox
+        card.onclick = () => openLightboxWithCaption(item.full, item.caption);
+        
+        const img = document.createElement('img');
+        img.src = item.thumb;
+        img.alt = item.caption;
+        
+        const labelSpan = document.createElement('div');
+        labelSpan.className = 'photo-label';
+        labelSpan.innerText = "❤️ Tap to reveal ❤️";
+        
+        card.appendChild(img);
+        card.appendChild(labelSpan);
+        grid.appendChild(card);
+    });
+}
+
+// Add this function - openLightboxWithCaption
+function openLightboxWithCaption(imgSrc, captionText) {
+    const lightbox = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    
+    lightboxImg.src = imgSrc;
+    lightbox.classList.add('active');
+    
+    let oldCaption = document.querySelector('.lightbox-caption');
+    if(oldCaption) oldCaption.remove();
+    
+    const captionDiv = document.createElement('div');
+    captionDiv.className = 'lightbox-caption';
+    captionDiv.innerHTML = captionText;
+    captionDiv.style.cssText = 'text-align:center; color:#fff0dd; background:rgba(0,0,0,0.7); padding:14px 20px; border-radius:40px; margin-top:20px; font-size:1.2rem; max-width:85%; margin-left:auto; margin-right:auto; font-family:Quicksand;';
+    lightbox.appendChild(captionDiv);
+}
+  // Lightbox
+  const lightbox = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  function openLightbox(src) {
+    lightboxImg.src = src;
+    lightbox.classList.add('active');
+  }
+  document.getElementById('closeLightboxBtn')?.addEventListener('click', () => lightbox.classList.remove('active'));
+  lightbox?.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.classList.remove('active'); });
+
+// ---------- MAGICAL VIDEO GALLERY ----------
+function initVideoGallery() {
+    const videoCards = document.querySelectorAll('.video-card');
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const closeModal = document.querySelector('.close-modal');
+    const modalCaption = document.getElementById('modalCaption');
+    
+    if (!videoCards.length) return;
+    
+    videoCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            // Don't trigger if clicking on close button
+            if (e.target.classList.contains('close-modal')) return;
+            
+            const videoFile = this.getAttribute('data-video');
+            const caption = this.querySelector('.video-caption').innerText;
+            
+            modalVideo.src = videoFile;
+            modalCaption.innerHTML = caption;
+            modal.style.display = 'flex';
+            modalVideo.play().catch(e => console.log('Auto-play prevented'));
+        });
+        
+        // Also trigger on GIF click
+        const gif = card.querySelector('.clickable-gif');
+        if (gif) {
+            gif.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const videoFile = card.getAttribute('data-video');
+                const caption = card.querySelector('.video-caption').innerText;
+                
+                modalVideo.src = videoFile;
+                modalCaption.innerHTML = caption;
+                modal.style.display = 'flex';
+                modalVideo.play().catch(e => console.log('Auto-play prevented'));
+            });
+        }
+    });
+    
+    // Close modal
+    if (closeModal) {
+        closeModal.addEventListener('click', () => {
+            modalVideo.pause();
+            modalVideo.src = '';
+            modal.style.display = 'none';
+        });
+    }
+    
+    // Close on outside click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modalVideo.pause();
+            modalVideo.src = '';
+            modal.style.display = 'none';
+        }
+    });
+    
+    // ESC key close
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+            modalVideo.pause();
+            modalVideo.src = '';
+            modal.style.display = 'none';
+        }
+    });
+}
+
+// Initialize video gallery when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    initVideoGallery();
+});
+
+  // ---------- MESSAGE SECTION ----------
+  const msgInput = document.getElementById('loveMsgInput');
+  const sendBtn = document.getElementById('sendMsgBtn');
+  const msgContainer = document.getElementById('messagesContainer');
+  if(sendBtn) {
+    sendBtn.addEventListener('click', () => {
+      let txt = msgInput.value.trim();
+      if(txt === "") txt = "💗 Sending you a universe of love 💗";
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.innerHTML = `❤️ "${txt}" ❤️ <span style="font-size:10px; display:block;">~ from your baby</span>`;
+      msgContainer.appendChild(bubble);
+      msgInput.value = '';
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+    });
+  }
+
+// ---------- MEMORY CARD GAME (Emoji Based) ----------
+const emojiPairs = [
+    { emoji: '🌹', name: 'rose' },
+    { emoji: '💖', name: 'heart' },
+    { emoji: '💕', name: 'love' },
+    { emoji: '💋', name: 'kiss' },
+    { emoji: '💍', name: 'ring' },
+    { emoji: '🌈', name: 'rainbow' }
+];
+
+let cards = [];
+let flippedCards = [];
+let matchedCards = [];
+let moves = 0;
+let matches = 0;
+let timer = 0;
+let timerInterval = null;
+let gameActive = true;
+let canFlip = true;
+
+// Initialize game
+function initMemoryGame() {
+    // Create card deck (2 of each emoji)
+    cards = [];
+    emojiPairs.forEach((pair, index) => {
+        cards.push({ id: index * 2, emoji: pair.emoji, name: pair.name, matched: false, flipped: false });
+        cards.push({ id: index * 2 + 1, emoji: pair.emoji, name: pair.name, matched: false, flipped: false });
+    });
+    
+    // Shuffle cards
+    shuffleArray(cards);
+    
+    flippedCards = [];
+    matchedCards = [];
+    moves = 0;
+    matches = 0;
+    gameActive = true;
+    canFlip = true;
+    
+    updateStats();
+    renderMemoryGrid();
+    
+    // Reset timer
+    if (timerInterval) clearInterval(timerInterval);
+    timer = 0;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+        if (gameActive && matches < emojiPairs.length) {
+            timer++;
+            updateTimerDisplay();
+        }
+    }, 1000);
+    
+    document.getElementById('game-win-message').innerHTML = '';
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+function renderMemoryGrid() {
+    const grid = document.getElementById('memory-grid');
+    if (!grid) return;
+    
+    grid.innerHTML = '';
+    
+    cards.forEach((card, index) => {
+        const cardElement = document.createElement('div');
+        cardElement.className = 'memory-card';
+        
+        if (card.matched) {
+            cardElement.classList.add('matched');
+            cardElement.innerHTML = '<div class="card-front">✅</div><div class="card-back" style="display:none;"></div>';
+        } else if (flippedCards.includes(index)) {
+            cardElement.classList.add('flipped');
+            cardElement.innerHTML = `<div class="card-front">${card.emoji}</div><div class="card-back">❓</div>`;
+        } else {
+            cardElement.innerHTML = '<div class="card-front"></div><div class="card-back">❓</div>';
+        }
+        
+        cardElement.onclick = () => flipCard(index);
+        grid.appendChild(cardElement);
+    });
+}
+
+function flipCard(index) {
+    if (!gameActive) return;
+    if (!canFlip) return;
+    if (cards[index].matched) return;
+    if (flippedCards.includes(index)) return;
+    if (flippedCards.length >= 2) return;
+    
+    // Add to flipped cards
+    flippedCards.push(index);
+    cards[index].flipped = true;
+    renderMemoryGrid();
+    
+    // Check for match
+    if (flippedCards.length === 2) {
+        moves++;
+        updateStats();
+        checkMatch();
+    }
+}
+
+function checkMatch() {
+    const card1Index = flippedCards[0];
+    const card2Index = flippedCards[1];
+    const card1 = cards[card1Index];
+    const card2 = cards[card2Index];
+    
+    if (card1.emoji === card2.emoji) {
+        // Match found!
+        card1.matched = true;
+        card2.matched = true;
+        matches++;
+        updateStats();
+        
+        // Clear flipped cards
+        flippedCards = [];
+        renderMemoryGrid();
+        
+        // Show match celebration
+        showMatchCelebration(card1.emoji);
+        
+        // Check win
+        if (matches === emojiPairs.length) {
+            gameWin();
+        }
+    } else {
+        // No match - flip back after delay
+        canFlip = false;
+        setTimeout(() => {
+            flippedCards = [];
+            renderMemoryGrid();
+            canFlip = true;
+        }, 800);
+    }
+}
+
+function showMatchCelebration(emoji) {
+    const celebration = document.createElement('div');
+    celebration.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 4rem;
+        background: rgba(255,255,255,0.9);
+        padding: 20px 30px;
+        border-radius: 60px;
+        box-shadow: 0 0 30px rgba(255,77,109,0.5);
+        z-index: 1000;
+        animation: celebrationPop 0.5s ease forwards;
+        text-align: center;
+    `;
+    celebration.innerHTML = `${emoji} Match! ${emoji}<br><span style="font-size: 1rem;">Perfect pair! 💕</span>`;
+    document.body.appendChild(celebration);
+    
+    setTimeout(() => {
+        celebration.remove();
+    }, 800);
+}
+
+function gameWin() {
+    gameActive = false;
+    if (timerInterval) clearInterval(timerInterval);
+    
+    const winMessage = document.getElementById('game-win-message');
+    const minutes = Math.floor(timer / 60);
+    const seconds = timer % 60;
+    
+    winMessage.innerHTML = `
+        🎉✨ PERFECT! You won the game! ✨🎉<br>
+        💖 You made ${moves} moves in ${minutes}:${seconds.toString().padStart(2, '0')}<br>
+        🌹 Our love is a perfect match! 🌹
+    `;
+    
+    // Start confetti
+    if (typeof startConfetti === 'function') startConfetti();
+    
+    // Create romantic message
+    setTimeout(() => {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: flex; justify-content: center;
+            align-items: center; z-index: 2000; flex-direction: column;
+        `;
+        const message = document.createElement('div');
+        message.style.cssText = `
+            background: linear-gradient(145deg, #ff9a9e, #fecfef);
+            padding: 40px;
+            border-radius: 50px;
+            text-align: center;
+            max-width: 80%;
+        `;
+        message.innerHTML = `
+            <div style="font-size: 4rem;">💖💕💗</div>
+            <h2 style="color: #ff4d6d; margin: 20px 0;">You're My Perfect Match! 💕</h2>
+            <p style="font-size: 1.2rem;">Just like these cards, we complete each other perfectly!</p>
+            <p style="font-size: 1rem; margin-top: 15px;">Happy Birthday, My Love! 🎂🎈</p>
+            <button onclick="this.parentElement.parentElement.remove()" style="margin-top: 20px; background: #ff4d6d; color: white; border: none; padding: 10px 25px; border-radius: 40px; cursor: pointer;">Close ✖</button>
+        `;
+        modal.appendChild(message);
+        document.body.appendChild(modal);
+    }, 500);
+}
+
+function updateStats() {
+    document.getElementById('moves').innerText = moves;
+    document.getElementById('matches').innerText = `${matches}/${emojiPairs.length}`;
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timer / 60);
+    const seconds = timer % 60;
+    document.getElementById('timer').innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function resetMemoryGame() {
+    if (timerInterval) clearInterval(timerInterval);
+    initMemoryGame();
+}
+
+// Add celebration animation CSS
+const celebrationStyle = document.createElement('style');
+celebrationStyle.textContent = `
+    @keyframes celebrationPop {
+        0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(1); opacity: 0; visibility: hidden; }
+    }
+`;
+document.head.appendChild(celebrationStyle);
+
+// Initialize game when page is ready
+document.addEventListener('DOMContentLoaded', () => {
+    initMemoryGame();
+    
+    const resetBtn = document.getElementById('reset-game-btn');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', resetMemoryGame);
+    }
+});
+
+  // surprise button
+ // ---------- SURPRISE PAGE WITH MUSIC AND CAKE ----------
+const surpriseBtn = document.getElementById('surpriseBtn');
+const surpriseDiv = document.getElementById('surpriseReveal');
+const magicMusic = document.getElementById('magicMusic');
+const birthdayCake = document.getElementById('birthdayCake');
+let isMusicPlaying = false;
+
+// Function to play music
+function playMagicMusic() {
+  if (magicMusic) {
+    magicMusic.play().then(() => {
+      isMusicPlaying = true;
+      console.log("🎵 Magic music started!");
+    }).catch(err => {
+      console.log("Audio play error:", err);
+    });
+  }
+}
+
+// Function to stop music
+function stopMagicMusic() {
+  if (magicMusic) {
+    magicMusic.pause();
+    magicMusic.currentTime = 0;
+    isMusicPlaying = false;
+  }
+}
+
+// Surprise button click - shows message AND plays music
+if(surpriseBtn) {
+  surpriseBtn.addEventListener('click', () => {
+    // Toggle surprise content
+    surpriseDiv.classList.toggle('hidden-surprise');
+    
+    if(!surpriseDiv.classList.contains('hidden-surprise')) {
+      surpriseDiv.style.animation = 'softGlow 0.5s';
+      
+      // Play music when surprise is shown
+      playMagicMusic();
+      
+      // Add confetti effect
+      if(typeof startConfetti === 'function') startConfetti();
+      
+      // Create floating hearts
+      createFloatingHearts();
+      
+      setTimeout(() => surpriseDiv.style.animation = '', 500);
+    } else {
+      // If closing surprise, stop music
+      stopMagicMusic();
+    }
+  });
+}
+
+// Create floating hearts when magic is clicked
+function createFloatingHearts() {
+  for(let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.innerHTML = ['❤️', '💖', '💕', '💗', '💝', '💘'][Math.floor(Math.random() * 6)];
+    heart.style.cssText = `
+      position: fixed;
+      left: ${Math.random() * 100}%;
+      bottom: -50px;
+      font-size: ${Math.random() * 30 + 20}px;
+      animation: floatHeartUp ${Math.random() * 3 + 2}s linear forwards;
+      z-index: 1000;
+      pointer-events: none;
+    `;
+    document.body.appendChild(heart);
+    
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+// Add floating heart animation
+const heartFloatStyle = document.createElement('style');
+heartFloatStyle.textContent = `
+  @keyframes floatHeartUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+`;
+document.head.appendChild(heartFloatStyle);
+
+// Cake click - also plays music (optional)
+if(birthdayCake) {
+  birthdayCake.addEventListener('click', () => {
+    if(!isMusicPlaying) {
+      playMagicMusic();
+      // Show temporary message
+      const toast = document.createElement('div');
+      toast.innerHTML = '🎵 Music Started! 🎵';
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 2000;
+        animation: fadeOut 2s forwards;
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
+  });
+}
+
+// Add music control indicator
+const musicIndicator = document.createElement('div');
+musicIndicator.className = 'music-indicator';
+musicIndicator.innerHTML = `
+  <span class="music-note">🎵</span>
+  <span id="musicStatus">Music Off</span>
+`;
+musicIndicator.onclick = () => {
+  if(isMusicPlaying) {
+    stopMagicMusic();
+    musicIndicator.querySelector('#musicStatus').innerText = 'Music Off';
+    musicIndicator.style.background = 'rgba(0,0,0,0.6)';
+  } else {
+    playMagicMusic();
+    musicIndicator.querySelector('#musicStatus').innerText = 'Music On';
+    musicIndicator.style.background = 'rgba(255,77,109,0.8)';
+  }
+};
+document.body.appendChild(musicIndicator);
+
+// Initial music status display
+if(musicIndicator) {
+  const statusSpan = musicIndicator.querySelector('#musicStatus');
+  if(statusSpan) statusSpan.innerText = 'Music Off';
+}
+
+// Fade out animation for toast
+const fadeStyle = document.createElement('style');
+fadeStyle.textContent = `
+  @keyframes fadeOut {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-20px); visibility: hidden; }
+  }
+`;
+document.head.appendChild(fadeStyle);
+
+  buildGallery();
+  initPuzzleGame();
+
+  const styleAnimation = document.createElement('style');
+  styleAnimation.textContent = `@keyframes softGlow { 0% { text-shadow: 0 0 0px gold; } 100% { text-shadow: 0 0 12px #ff9966; } }`;
+  document.head.appendChild(styleAnimation);
+</script>
+</body>
+</html>
